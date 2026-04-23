@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>STUDENT PORTAL</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="dashboard" data-roles="Admin,Teacher,Student">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                
+                <div class="nav-section">
+                    <h4>ACADEMIC</h4>
+                    <a href="#" class="nav-item" data-target="enrolled" data-roles="Student,Teacher,Admin">
+                        <span class="icon">📚</span> Enrolled Subjects
+                    </a>
+                    <a href="#" class="nav-item" data-target="grades" data-roles="Student,Teacher,Admin">
+                        <span class="icon">📈</span> Grades
+                    </a>
+                    <a href="#" class="nav-item" data-target="checklist" data-roles="Student,Admin">
+                        <span class="icon">✓</span> Student Checklist
+                    </a>
+                    <a href="#" class="nav-item" data-target="schedule" data-roles="Student,Teacher,Admin">
+                        <span class="icon">📅</span> Schedule
+                    </a>
+                    <a href="#" class="nav-item" data-target="handbook" data-roles="Student,Teacher,Admin">
+                        <span class="icon">📖</span> Student Handbook
+                    </a>
+                    <a href="#" class="nav-item" data-target="forms" data-roles="Student,Teacher,Admin">
+                        <span class="icon">📥</span> Downloadable Forms
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>SETTINGS</h4>
+                    <a href="#" class="nav-item" id="adminLink" data-target="admin" data-roles="Admin" style="display: none;">
+                        <span class="icon">👥</span> User Management
+                    </a>
+                    <a href="#" class="nav-item" id="logoutBtn">
+                        <span class="icon">🚪</span> Logout
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h1>STUDENT PORTAL</h1>
+                <div class="user-info">
+                    <span id="userDisplayName"></span>
+                    <span class="avatar" id="userRole"></span>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Welcome Message -->
+                <div class="welcome-section">
+                    <h1 id="welcomeMessage"></h1>
+                </div>
+                <!-- Generic dynamic section for sidebar items -->
+                <div id="genericSection" class="section-box" style="display:none;">
+                    <h3 id="genericTitle"></h3>
+                    <div id="genericContent">Select a section from the sidebar to view its content.</div>
+                </div>
+                
+                <!-- Student Dashboard -->
+                <div id="studentContent" class="role-content" style="display: none;">
+                    <h2>📚 Student Dashboard</h2>
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-icon">📝</div>
+                            <div class="card-content">
+                                <div class="card-number">0</div>
+                                <div class="card-label">Incomplete</div>
+                                <div class="card-meta">in last 3 semesters</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">⚠️</div>
+                            <div class="card-content">
+                                <div class="card-number">0</div>
+                                <div class="card-label">Conditional</div>
+                                <div class="card-meta">in last 3 semesters</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">❌</div>
+                            <div class="card-content">
+                                <div class="card-number">0</div>
+                                <div class="card-label">Dropped</div>
+                                <div class="card-meta">from all records</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">👎</div>
+                            <div class="card-content">
+                                <div class="card-number">0</div>
+                                <div class="card-label">Failed</div>
+                                <div class="card-meta">from all records</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Teacher Dashboard -->
+                <div id="teacherContent" class="role-content" style="display: none;">
+                    <h2>👨‍🏫 Teacher Dashboard</h2>
+                    <p class="access-info">Limited access - View student information and academic records</p>
+                    <div class="section-box">
+                        <h3>📋 Student List</h3>
+                        <ul class="student-list">
+                            <li>John Doe (Student ID: 202310001)</li>
+                            <li>Jane Smith (Student ID: 202310002)</li>
+                            <li>Bob Johnson (Student ID: 202310003)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Admin Dashboard -->
+                <div id="adminContent" class="role-content" style="display: none;">
+                    <h2>⚙️ Admin Panel</h2>
+                    <p class="access-info">Full access - Manage all users and system sections</p>
+                    <div class="section-box">
+                        <h3>👥 Manage Users - View All Registered Users</h3>
+                        <ul id="userList" class="user-list"></ul>
+                    </div>
+                </div>
+                
+                <!-- Access Denied -->
+                <div id="accessDenied" class="role-content" style="display: none;">
+                    <div class="error-box">
+                        <h2>🔒 Access Denied</h2>
+                        <p>You do not have permission to access this section.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
